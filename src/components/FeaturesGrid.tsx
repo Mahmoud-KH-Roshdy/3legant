@@ -13,7 +13,7 @@ const features = [
 
 export default function FeaturesGrid() {
     return (
-            <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-12">
+            <section className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-12">
                 {features.map((item, index) => (
                     <div key={index} className="bg-neutral-02 p-6 flex justify-center items-start flex-col gap-3 rounded-xl">
                         <Image src={item.icon} alt={item.title} />

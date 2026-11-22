@@ -3,6 +3,7 @@ import { Poppins } from 'next/font/google'
 import "./globals.css";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import QueryProvider from "../Providers/QueryProvider";
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -23,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-white text-neutral-07">
         <Header />
         <main className="flex-1">
-          {children}
+          <QueryProvider>{children}</QueryProvider>
         </main>
         <Footer />
       </body>
