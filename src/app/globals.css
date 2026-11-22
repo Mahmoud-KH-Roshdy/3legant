@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: 'Poppins', sans-serif;
+    --color-neutral-07: #141718;
+    --color-neutral-06: #232627;
+    --color-neutral-05: #343839;
+    --color-neutral-04: #6C7275;
+    --color-neutral-03: #E8ECEF;
+    --color-neutral-02: #F3F5F7;
+    --color-neutral-01: #FEFEFE;
+    --color-primary-01: #000000;
+}
