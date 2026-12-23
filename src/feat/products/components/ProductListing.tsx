@@ -6,6 +6,7 @@ import { INITIAL_VISIBLE_COUNT, } from "../services/shopConfig";
 import useShopFilters from "../hooks/useShopFilters";
 import ProductsFiltersSidebar from "./ProductsFiltersSidebar";
 import MobileFilterToggle from "./MobileFilterToggle";
+
 export default function ProductListing() {
     const {
         selectedCategory,
@@ -61,8 +62,8 @@ export default function ProductListing() {
                 {/*  Loading*/}
                 {isLoading && <ProductsGridSkeleton />}
                 {/*  Error */}
-                {isError && <ShopErrorState message=" There's an error " />}
-                {/* شبكة المنتجات */}
+                {isError && <ShopErrorState message=" There's an error" />}
+                {/* sucess  */}
                 {!isLoading && !isError && (
                     <>
                         {visibleProducts.length === 0 ? (
