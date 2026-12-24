@@ -2,6 +2,7 @@ export const CATEGORIES = [
     { label: "All Rooms", value: "all" },
     { label: "Kitchen", value: "kitchen" },
     { label: "Furnishings", value: "furniture" },
+    { label: "Ligth", value: "lighting" },
 ] as const;
 
 export const PRICE_RANGES = [

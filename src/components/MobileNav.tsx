@@ -5,9 +5,6 @@ import NavLink from './NavLink';
 import closeIcon from "@/public/assets/icons/close.svg"
 import searchIcon from "@/public/assets/icons/search.svg"
 import shopingbagIcon from "@/public/assets/icons/shoppingbag.svg"
-import facebook from "@/public/assets/icons/facebook.svg"
-import instagram from "@/public/assets/icons/instagram.svg"
-import youtube from "@/public/assets/icons/youtube.svg"
 import burgerMenu from "@/public/assets/icons/burgermenu.svg"
 
 export default function MobileNav() {
@@ -23,7 +20,6 @@ export default function MobileNav() {
             document.body.style.overflow = 'unset';
         }
 
-        // Cleanup function لو الكومبوننت حصلّه unmount
         return () => {
             document.body.style.overflow = 'unset';
         };
@@ -81,7 +77,7 @@ export default function MobileNav() {
                             {[
                                 { href: '/', label: 'Home' },
                                 { href: '/shop', label: 'Shop' },
-                                { href: '/about', label: 'about' },
+                                { href: '/about', label: 'About' },
                                 { href: '/contact', label: 'Contact Us' },
                             ].map((item) => (
                                 <li
@@ -96,20 +92,14 @@ export default function MobileNav() {
                     </nav>
                 </section>
 
-                <section className="flex items-center gap-2">
-                    <p>cart</p>
-                    <Image src={shopingbagIcon} alt="shopping cart" width={20} />
+                <section className="flex items-center justify-between gap-4">
+                    <p className='text-xl'>Cart</p>
+                    <Image src={shopingbagIcon} alt="shopping cart" width={24} />
                 </section>
 
                 <section>
-                    <button className="w-full py-2 bg-black text-white rounded-lg">sign in</button>
+                    <button className="w-full py-2 bg-black text-white rounded-lg">Sign in</button>
                 </section>
-
-                <div className="flex justify-center items-center gap-4 py-2">
-                    <Image src={instagram} alt="instagram icon" width={24} />
-                    <Image src={facebook} alt="facebook icon" width={24} />
-                    <Image src={youtube} alt="youtube icon" width={24} />
-                </div>
             </section>
         </>
     )
