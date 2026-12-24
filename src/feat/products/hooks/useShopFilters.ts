@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { CATEGORIES, INITIAL_VISIBLE_COUNT, PRICE_RANGES } from "../services/shopConfig";
-import { ProductItem } from "../components/ProductCard";
 import { useProducts } from "./useProducts";
+import { ProductBase } from "../types/productsTypes";
 
 function useShopFilters() {
     const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -64,7 +64,7 @@ function useShopFilters() {
         setIsMobileFilterOpen((prev) => !prev);
     };
 
-    const handleAddToCart = (product: ProductItem) => {
+    const handleAddToCart = (product:ProductBase) => {
         console.log("Added to cart:", product.id);
     };
 
