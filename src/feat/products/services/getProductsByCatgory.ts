@@ -1,6 +1,6 @@
 import { collection, getDocs, query, where, QueryConstraint } from "firebase/firestore";
-import { ProductItem } from "../components/ProductCard";
 import { db } from "@/src/lib/firebase";
+import { ProductBase } from "../types/productsTypes";
 
 interface GetProductsOptions {
     category?: string;
@@ -10,7 +10,7 @@ interface GetProductsOptions {
 export async function getProducts({
     category,
     onlyNewArrivals = false,
-}: GetProductsOptions = {}): Promise<ProductItem[]> {
+}: GetProductsOptions = {}): Promise<ProductBase[]> {
     const productsRef = collection(db, "products");
     const constraints: QueryConstraint[] = [];
 
@@ -27,6 +27,6 @@ export async function getProducts({
 
     return snapshot.docs.map((doc) => ({
         id: doc.id,
-        ...(doc.data() as Omit<ProductItem, "id">),
+        ...(doc.data() as Omit<ProductBase, "id">),
     }));
 }

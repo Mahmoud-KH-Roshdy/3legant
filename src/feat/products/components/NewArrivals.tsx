@@ -2,8 +2,9 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import ProductCard, { ProductItem } from "./ProductCard";
+import ProductCard from "./ProductCard";
 import { useProducts } from "../hooks/useProducts";
+import { ProductBase } from "../types/productsTypes";
 
 export default function NewArrivals() {
     const {
@@ -29,7 +30,7 @@ export default function NewArrivals() {
         setScrollProgress(0.25 + ratio * 0.75);
     };
 
-    const handleAddToCart = (product: ProductItem) => {
+    const handleAddToCart = (product: ProductBase) => {
         console.log("Added to cart:", product.id);
     };
 

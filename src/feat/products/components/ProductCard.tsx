@@ -2,23 +2,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RatingStars } from "./RatingStars";
+import { ProductBase } from "../types/productsTypes";
 
-export interface ProductItem {
-    id: string;
-    title: string;
-    price: number;
-    oldPrice?: number;
-    image: string;
-    rating?: number;
-    isNew?: boolean;
-    discountText?: string;
-    description: string
-    category: string;
-}
+
 
 interface ProductCardProps {
-    product: ProductItem;
-    onAddToCart?: (product: ProductItem) => void;
+    product: ProductBase;
+    onAddToCart?: (product: ProductBase) => void;
 }
 
 

@@ -2,22 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useProducts } from "../hooks/useProducts";
-import type { ProductItem } from "./ProductCard";
 import { RatingStars } from "./RatingStars";
 import ProductNotFound from "./ProductNotFound";
 import ProductDetailsSkeleton from "./ProductDetailsSkeleton";
+import { useProduct } from "../hooks/useProduct";
 interface ProductDetailsProps {
     productId: string;
 }
 
 export default function ProductDetails({ productId }: ProductDetailsProps) {
-    const { data: products = [], isLoading, isError } = useProducts({ category: "all" });
+const { data: product, isLoading, isError } = useProduct(productId);
     const [quantity, setQuantity] = useState(1);
 
-    const product: ProductItem | undefined = products.find(
-        (item) => String(item.id) === String(productId)
-    );
+
 
     if (isLoading) { return <ProductDetailsSkeleton />; }
     if (isError || !product) { return <ProductNotFound /> }

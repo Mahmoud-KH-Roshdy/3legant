@@ -20,7 +20,10 @@ function NavLinkInner({
     inactiveClassName = "text-neutral-04 hover:text-neutral-07",
 }: NavLinkProps) {
     const pathname = usePathname();
-    const isActive = pathname === href;
+    const isActive =
+        href === "/"
+            ? pathname === "/"
+            : pathname === href || pathname.startsWith(`${href}/`);
 
     return (
         <Link
